@@ -67,10 +67,10 @@ class Solution {
         }
         for(int current:hs){
             if(!hs.contains(current-1)){
-                int currentno = current;
+                int correctno = current;
                 int length = 1;
-            while(hs.contains(currentno+1)){
-                currentno = currentno +1;
+            while(hs.contains(correctno+1)){
+                correctno = correctno +1;
                 length++;
             }
             longest = Math.max(longest,length);
