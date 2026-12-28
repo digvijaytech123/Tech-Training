@@ -109,6 +109,8 @@ class Solution {
 
 
 Q242 - Leetcode
+
+Sorting
 Time: O(nlogn)
 Space: O(n)
 class Solution {
@@ -120,5 +122,59 @@ class Solution {
         Arrays.sort(arr1);
         Arrays.sort(arr2);
         return(Arrays.equals(arr1,arr2));
+    }
+}
+
+Optimal Approach
+Time:
+Space:
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        int freq[] = new int[26];
+        if(s.length()!=t.length()){
+            return false;
+        }
+        for(int i=0;i<s.length();i++){
+            freq[s.charAt(i)-'a']++;
+            freq[t.charAt(i)-'a']--;
+        }
+        for(int i=0;i<freq.length;i++){
+            if(freq[i]!=0){
+                return false;
+            }
+        }
+        return true;
+    }
+}
+
+
+Q796 - Leetcode
+
+Time: O(n^2)
+Space: O(n)
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        for(int i=0;i<s.length();i++){
+            String rotated = s.substring(i) + s.substring(0,i);
+            if(rotated.equals(goal)){
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
+
+Time: O(n^2)
+Space: O(n)
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        for(int i=0;i<s.length();i++){
+            String rotated = s.substring(i) + s.substring(0,i);
+            if(rotated.equals(goal)){
+                return true;
+            }
+        }
+        return false;
     }
 }
