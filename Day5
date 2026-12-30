@@ -16,6 +16,71 @@ class Solution {
         }
         ptr1.next = ptr1.next.next;
         return dummy.next;
-
     }
 }
+
+Q92 - Leetcode
+Time: O(n)
+Space: O(1)
+class Solution {
+    public ListNode reverseBetween(ListNode head, int left, int right) {
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
+        ListNode leftp = dummy;
+        ListNode curr = head;
+        for(int i=0;i<left-1;i++){
+            curr = curr.next;
+            leftp = leftp.next;
+        }
+        ListNode subListHead = curr;
+        ListNode prev = null;
+        for(int i=0;i<right-left+1;i++){
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        leftp.next = prev;
+        subListHead.next = curr;
+        return dummy.next;
+    }
+}
+
+Q21 - Leetcode
+TIme: O(n)
+Space: O(1)
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode tempList = new ListNode(-1);
+        ListNode curr = tempList;
+        while(list1!=null && list2!=null){
+            if(list1.val<list2.val){
+            curr.next = list1;
+            list1  = list1.next;
+            }else{
+                curr.next = list2;
+            list2  = list2.next;
+            }
+            curr = curr.next;
+        }
+            if(list1!=null){
+                curr.next = list1;
+                list1 = list1.next;
+            }
+            if(list2!=null){
+                curr.next = list2;
+                list2 = list2.next;
+            }
+            return tempList.next;
+        }
+    }
