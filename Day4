@@ -115,8 +115,8 @@ public class Solution {
         ListNode B = headB;
 
         while(A != B) {
-            A = (A == null) ? headB : B.next;
-            B = (B == null) ? headA : A.next;
+            A = (A == null) ? headB : A.next;
+            B = (B == null) ? headA : B.next;
         }
         return B;
     }
